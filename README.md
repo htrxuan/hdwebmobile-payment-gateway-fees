@@ -15,7 +15,7 @@ Some payment methods cost your store more than others. HDWebmobile Payment Gatew
 * Add a small surcharge for a costly payment method
 * **Hide cash on delivery** for orders over a certain amount, outside your country, or for wholesale customers
 
-Each rule chooses one or more payment methods and an action. Optional conditions decide when it applies: cart subtotal, shipping country, customer role, the chosen shipping method and product categories in the cart.
+Each rule chooses one or more payment methods and an action. Optional conditions decide when it applies: cart subtotal, cart weight, coupons used, shipping country, customer role, the chosen shipping method and product categories in the cart.
 
 The fee or discount appears as its own line in the cart and checkout totals, updates as soon as the customer picks a different payment method, and is saved on the order.
 

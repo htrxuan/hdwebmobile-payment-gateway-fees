@@ -72,10 +72,10 @@ class HDPGF_Admin
             'taxable' => !empty($_POST['taxable']),
             'action'  => isset($_POST['rule_action']) ? sanitize_key(wp_unslash($_POST['rule_action'])) : '',
         );
-        foreach (array('name', 'amount', 'label', 'subtotal_min', 'subtotal_max', 'category_match') as $key) {
+        foreach (array('name', 'amount', 'label', 'subtotal_min', 'subtotal_max', 'weight_min', 'weight_max', 'category_match', 'coupon_match') as $key) {
             $input[$key] = isset($_POST[$key]) ? sanitize_text_field(wp_unslash($_POST[$key])) : '';
         }
-        foreach (array('gateways', 'countries', 'roles', 'shipping', 'categories') as $key) {
+        foreach (array('gateways', 'coupons', 'countries', 'roles', 'shipping', 'categories') as $key) {
             $input[$key] = isset($_POST[$key]) && is_array($_POST[$key]) ? array_map('sanitize_text_field', wp_unslash($_POST[$key])) : array();
         }
         $result = HDPGF_Rules::save($input, $id);
@@ -168,7 +168,17 @@ class HDPGF_Admin
                 '' !== $rule['subtotal_max'] ? $cur . $rule['subtotal_max'] : '∞'
             );
         }
+        if ('' !== $rule['weight_min'] || '' !== $rule['weight_max']) {
+            $unit    = get_option('woocommerce_weight_unit');
+            $parts[] = sprintf(
+                /* translators: 1: minimum weight, 2: maximum weight */
+                __('Weight %1$s – %2$s', 'hdwebmobile-payment-gateway-fees'),
+                '' !== $rule['weight_min'] ? $rule['weight_min'] . ' ' . $unit : '0',
+                '' !== $rule['weight_max'] ? $rule['weight_max'] . ' ' . $unit : '∞'
+            );
+        }
         $lists = array(
+            'coupons'    => array(HDPGF_Rules::coupon_choices(), 'none' === $rule['coupon_match'] ? __('Coupons (none of)', 'hdwebmobile-payment-gateway-fees') : __('Coupons', 'hdwebmobile-payment-gateway-fees')),
             'countries'  => array(HDPGF_Rules::country_choices(), __('Countries', 'hdwebmobile-payment-gateway-fees')),
             'roles'      => array(HDPGF_Rules::role_choices(), __('Roles', 'hdwebmobile-payment-gateway-fees')),
             'shipping'   => array(HDPGF_Rules::shipping_choices(), __('Shipping', 'hdwebmobile-payment-gateway-fees')),
@@ -294,6 +304,26 @@ class HDPGF_Admin
                     <th scope="row"><?php esc_html_e('Cart subtotal', 'hdwebmobile-payment-gateway-fees'); ?></th>
                     <td><input type="number" min="0" step="any" name="subtotal_min" value="<?php echo esc_attr($rule['subtotal_min']); ?>" style="width:110px;" placeholder="<?php esc_attr_e('min', 'hdwebmobile-payment-gateway-fees'); ?>" /> – <input type="number" min="0" step="any" name="subtotal_max" value="<?php echo esc_attr($rule['subtotal_max']); ?>" style="width:110px;" placeholder="<?php esc_attr_e('max', 'hdwebmobile-payment-gateway-fees'); ?>" /></td>
                 </tr>
+                <tr>
+                    <th scope="row"><?php
+                        /* translators: %s: weight unit */
+                        echo esc_html(sprintf(__('Cart weight (%s)', 'hdwebmobile-payment-gateway-fees'), get_option('woocommerce_weight_unit')));
+                    ?></th>
+                    <td><input type="number" min="0" step="any" name="weight_min" value="<?php echo esc_attr($rule['weight_min']); ?>" style="width:110px;" placeholder="<?php esc_attr_e('min', 'hdwebmobile-payment-gateway-fees'); ?>" /> – <input type="number" min="0" step="any" name="weight_max" value="<?php echo esc_attr($rule['weight_max']); ?>" style="width:110px;" placeholder="<?php esc_attr_e('max', 'hdwebmobile-payment-gateway-fees'); ?>" /></td>
+                </tr>
+                <?php $coupons = HDPGF_Rules::coupon_choices(); ?>
+                <?php if ($coupons) : ?>
+                <tr>
+                    <th scope="row"><?php esc_html_e('Coupons', 'hdwebmobile-payment-gateway-fees'); ?></th>
+                    <td>
+                        <select name="coupon_match">
+                            <option value="any" <?php selected($rule['coupon_match'], 'any'); ?>><?php esc_html_e('Cart uses any of', 'hdwebmobile-payment-gateway-fees'); ?></option>
+                            <option value="none" <?php selected($rule['coupon_match'], 'none'); ?>><?php esc_html_e('Cart uses none of', 'hdwebmobile-payment-gateway-fees'); ?></option>
+                        </select><br />
+                        <?php $this->multiselect('coupons', $coupons, $rule['coupons'], __('Any coupon', 'hdwebmobile-payment-gateway-fees')); ?>
+                    </td>
+                </tr>
+                <?php endif; ?>
                 <tr>
                     <th scope="row"><?php esc_html_e('Shipping country', 'hdwebmobile-payment-gateway-fees'); ?></th>
                     <td><?php $this->multiselect('countries', HDPGF_Rules::country_choices(), $rule['countries'], __('Any country', 'hdwebmobile-payment-gateway-fees')); ?></td>

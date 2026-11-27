@@ -33,6 +33,10 @@ class HDPGF_Rules
             'taxable'        => false,
             'subtotal_min'   => '',
             'subtotal_max'   => '',
+            'weight_min'     => '',
+            'weight_max'     => '',
+            'coupons'        => array(),
+            'coupon_match'   => 'any', // any | none
             'countries'      => array(),
             'roles'          => array(),
             'shipping'       => array(), // shipping method types, e.g. "flat_rate", "local_pickup"
@@ -73,6 +77,20 @@ class HDPGF_Rules
         foreach (WC()->payment_gateways()->payment_gateways() as $id => $gateway) {
             $title = $gateway->get_method_title() ? $gateway->get_method_title() : $gateway->get_title();
             $out[$id] = wp_strip_all_tags($title) . ('yes' === $gateway->enabled ? '' : ' ' . __('(disabled)', 'hdwebmobile-payment-gateway-fees'));
+        }
+        return $out;
+    }
+
+    /** Published coupons, code => code (capped so the editor stays fast). */
+    public static function coupon_choices()
+    {
+        $out = array();
+        $ids = get_posts(array('post_type' => 'shop_coupon', 'post_status' => 'publish', 'numberposts' => 500, 'fields' => 'ids', 'orderby' => 'title', 'order' => 'ASC'));
+        foreach ($ids as $id) {
+            $code = wc_format_coupon_code(get_the_title($id));
+            if ('' !== $code) {
+                $out[$code] = $code;
+            }
         }
         return $out;
     }
@@ -204,6 +222,10 @@ class HDPGF_Rules
             'taxable'        => !empty($input['taxable']) && 0 === strpos($action, 'fee'),
             'subtotal_min'   => self::number_or_blank($input['subtotal_min'] ?? '', 1000000000),
             'subtotal_max'   => self::number_or_blank($input['subtotal_max'] ?? '', 1000000000),
+            'weight_min'     => self::number_or_blank($input['weight_min'] ?? '', 1000000),
+            'weight_max'     => self::number_or_blank($input['weight_max'] ?? '', 1000000),
+            'coupons'        => self::pick(array_map('wc_format_coupon_code', (array) ($input['coupons'] ?? array())), self::coupon_choices()),
+            'coupon_match'   => (isset($input['coupon_match']) && 'none' === $input['coupon_match']) ? 'none' : 'any',
             'countries'      => self::pick($input['countries'] ?? array(), self::country_choices()),
             'roles'          => self::pick($input['roles'] ?? array(), self::role_choices()),
             'shipping'       => self::pick($input['shipping'] ?? array(), self::shipping_choices()),

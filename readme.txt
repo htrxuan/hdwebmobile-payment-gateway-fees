@@ -21,7 +21,7 @@ Some payment methods cost your store more than others. HDWebmobile Payment Gatew
 * Add a small surcharge for a costly payment method
 * **Hide cash on delivery** for orders over a certain amount, outside your country, or for wholesale customers
 
-Each rule chooses one or more payment methods and an action. Optional conditions decide when it applies: cart subtotal, shipping country, customer role, the chosen shipping method and product categories in the cart.
+Each rule chooses one or more payment methods and an action. Optional conditions decide when it applies: cart subtotal, cart weight, coupons used, shipping country, customer role, the chosen shipping method and product categories in the cart.
 
 The fee or discount appears as its own line in the cart and checkout totals, updates as soon as the customer picks a different payment method, and is saved on the order.
 
@@ -63,7 +63,7 @@ Click **Add rule**, give it a name and tick the payment methods it applies to.
 Pick a fee, a discount or "Hide the payment method". For fees and discounts, enter the amount and the label customers will see, such as "Cash on delivery fee".
 
 = 3. Add conditions (optional) =
-Limit the rule by cart subtotal, shipping country, customer role, chosen shipping method or product categories. Empty conditions are ignored.
+Limit the rule by cart subtotal, cart weight, coupons used, shipping country, customer role, chosen shipping method or product categories. Empty conditions are ignored.
 
 == Frequently Asked Questions ==
 
@@ -85,4 +85,4 @@ WooCommerce switches to the next available method, and its fee or discount is ap
 == Changelog ==
 
 = 1.0.0 =
-* Initial release: fees, discounts and hiding per payment method with subtotal, country, role, shipping method and category conditions.
+* Initial release: fees, discounts and hiding per payment method with subtotal, weight, coupon, country, role, shipping method and category conditions.

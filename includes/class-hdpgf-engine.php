@@ -78,6 +78,8 @@ final class HDPGF_Engine
         $country  = $customer ? ($customer->get_shipping_country() ? $customer->get_shipping_country() : $customer->get_billing_country()) : '';
 
         return array(
+            'weight'     => (float) $cart->get_cart_contents_weight(),
+            'coupons'    => array_values(array_map('wc_format_coupon_code', $cart->get_applied_coupons())),
             'subtotal'   => $subtotal,
             'categories' => array_values(array_unique(array_map('intval', $categories))),
             'shipping'   => array_values(array_unique($shipping)),
@@ -93,6 +95,18 @@ final class HDPGF_Engine
         }
         if ('' !== $rule['subtotal_max'] && $ctx['subtotal'] > (float) $rule['subtotal_max']) {
             return false;
+        }
+        if ('' !== $rule['weight_min'] && $ctx['weight'] < (float) $rule['weight_min']) {
+            return false;
+        }
+        if ('' !== $rule['weight_max'] && $ctx['weight'] > (float) $rule['weight_max']) {
+            return false;
+        }
+        if ($rule['coupons']) {
+            $used = (bool) array_intersect($ctx['coupons'], $rule['coupons']);
+            if ('none' === $rule['coupon_match'] ? $used : !$used) {
+                return false;
+            }
         }
         if ($rule['countries'] && !in_array($ctx['country'], $rule['countries'], true)) {
             return false;
