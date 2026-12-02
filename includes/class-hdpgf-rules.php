@@ -113,7 +113,15 @@ class HDPGF_Rules
     {
         $out = array();
         foreach (WC()->shipping()->get_shipping_methods() as $id => $method) {
-            $out[$id] = $method->get_method_title();
+            $out[$id] = wp_strip_all_tags($method->get_method_title());
+        }
+        // Two methods can share a title (e.g. classic "Local pickup" and the block-checkout
+        // one): add the method id so the store owner can tell them apart.
+        $counts = array_count_values($out);
+        foreach ($out as $id => $title) {
+            if ($counts[$title] > 1) {
+                $out[$id] = $title . ' (' . $id . ')';
+            }
         }
         return $out;
     }
