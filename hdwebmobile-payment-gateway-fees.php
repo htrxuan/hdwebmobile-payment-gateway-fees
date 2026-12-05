@@ -34,6 +34,7 @@ register_activation_hook(__FILE__, array(HDPGF_Activator::class, 'activate'));
 add_action('before_woocommerce_init', function () {
     if (class_exists('\Automattic\WooCommerce\Utilities\FeaturesUtil')) {
         \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('custom_order_tables', HDPGF_PLUGIN_FILE, true);
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('cart_checkout_blocks', HDPGF_PLUGIN_FILE, true);
     }
 });
 
