@@ -2,7 +2,7 @@
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
 Tags: payment fees, cash on delivery fee, payment discount, hide payment methods, surcharge
-Requires at least: 6.9
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
@@ -10,7 +10,7 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add a fee or discount per payment method, or hide payment methods, based on cart total, country, role and shipping method.
+Add a fee or a discount per payment method, or hide payment methods, based on cart total, country, customer role and the chosen shipping method.
 
 == Description ==
 
@@ -37,13 +37,14 @@ The fee or discount appears as its own line in the cart and checkout totals, upd
 * Any payment method that is set up in WooCommerce
 * Taxable or non-taxable fees
 
-= Security by design =
+= Technical & Security Highlights =
 * Every amount is calculated on your server from the cart. The browser only reports which payment method is selected, and only a payment method that is actually available is accepted.
 * When the order is placed, the payment method submitted with the order is used for the final total, so the fee on the order always matches how the customer pays.
 * Discounts can never take the total below zero.
 * Only users who can manage WooCommerce can change rules, and every change is protected by a nonce. Every value is validated on save.
+* **HPOS compatible.** Declared compatible with WooCommerce High-Performance Order Storage. Order data, where used, goes through the WooCommerce order API.
 
-= Limitations (please read before installing) =
+= Scope & Limitations =
 * Percentage fees and discounts are based on the cart total after coupons plus shipping.
 * Some payment providers' terms limit surcharging, and surcharges on consumer card payments are not allowed in the EU. Check the rules that apply to you before adding a fee.
 * Up to 100 rules.
