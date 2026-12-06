@@ -4,7 +4,7 @@
  * Plugin Name: HDWebmobile Payment Gateway Fees
  * Plugin URI: https://hdwebmobile.com/plugins/hdwebmobile-payment-gateway-fees/
  * Description: Add a fee or discount per payment method, or hide payment methods, based on cart total, country, role and shipping method.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: htrxuan - Han Tran
  * Author URI: https://hdwebmobile.com/
  * License: GPLv2 or later
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HDPGF_VERSION', '1.0.0');
+define('HDPGF_VERSION', '1.0.1');
 define('HDPGF_PLUGIN_FILE', __FILE__);
 define('HDPGF_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('HDPGF_PLUGIN_URL', plugin_dir_url(__FILE__));

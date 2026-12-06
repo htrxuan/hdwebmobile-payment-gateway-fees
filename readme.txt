@@ -5,7 +5,7 @@ Tags: payment fees, cash on delivery fee, payment discount, hide payment methods
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -88,6 +88,9 @@ WooCommerce switches to the next available method, and its fee or discount is ap
 3. A payment fee in the block checkout totals.
 
 == Changelog ==
+
+= 1.0.1 =
+* New: an optional "Look up on WordPress.org" button on the WooCommerce > HDWebmobile page. When an administrator turns it on, newly released HDWebmobile plugins can be installed from that page. It is off by default; see External services in this readme.
 
 = 1.0.0 =
 * Initial release: fees, discounts and hiding per payment method with subtotal, weight, coupon, country, role, shipping method and category conditions.
